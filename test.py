@@ -1,0 +1,50 @@
+from playwright.sync_api import sync_playwright
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+import json
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+Thread(target=server.serve_forever, daemon=True).start()
+url = f'http://127.0.0.1:{server.server_port}/'
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+    for width in (1440, 390):
+        p = browser.new_page(viewport=dict(width=width,height=900), reduced_motion='reduce')
+        errors = []
+        p.on('pageerror', lambda e: errors.append(str(e)))
+        p.set_default_timeout(4000)
+        p.goto(url)
+        p.wait_for_selector('.grid a')
+        assert p.evaluate('document.body.scrollWidth<=innerWidth')
+        p.click('.painting')
+        p.click('[data-zoom="1"]')
+        p.keyboard.press('ArrowRight')
+        p.keyboard.press('Escape')
+        p.fill('input','balance')
+        assert p.locator('.grid a').count()==1
+        p.fill('input','')
+        p.select_option('#year','2026')
+        assert p.locator('.grid a').count()==11
+        p.select_option('#medium','한지에 한국화물감')
+        assert p.locator('.grid a').count()==7
+        p.click('#compare')
+        assert p.locator('figure img').count()==2
+        p.click('.show')
+        p.click('#close')
+        p.click('#theme')
+        for lang in ['ja','en','ko']:
+            p.select_option('#lang',lang)
+            p.wait_for_function(f'document.documentElement.lang=="{lang}" && !!document.querySelector(".grid")')
+        for w in json.load(open('studio.json'))['works']:
+            p.goto(url+w['id']+'/')
+            p.wait_for_selector('#pdf')
+            p.wait_for_function('Array.from(document.images).every(i=>i.naturalWidth)')
+            assert p.evaluate('document.body.scrollWidth<=innerWidth && document.body.classList.contains("dark")')
+        assert p.pdf().startswith(b'%PDF')
+        assert not errors, errors
+        print(width,'OK')
+    browser.close()
