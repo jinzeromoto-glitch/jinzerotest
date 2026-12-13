@@ -1,0 +1,160 @@
+{
+  "works": [
+    {
+      "ko": "균형",
+      "en": "Balance",
+      "cap": "유화 · 30호 · 2026",
+      "col": "#30364d",
+      "n": "01",
+      "id": "HJ-01",
+      "src": "originals/HJ-01.jpg",
+      "sha256": "d0b5c14fb1daf13905b56eb58d2c7309da86237bc4108e9d738775cef124d644"
+    },
+    {
+      "ko": "자는 사람",
+      "en": "Sleeping Person",
+      "cap": "유화 · 100호 · 2026",
+      "col": "#77504e",
+      "n": "02",
+      "id": "HJ-02",
+      "src": "originals/HJ-02.jpg",
+      "sha256": "26a677d69f9b06e3ec209dabf33e258bc0e3aee8ceaa8f134f4e51e8dac4cc08"
+    },
+    {
+      "ko": "랍스터",
+      "en": "Lobster",
+      "cap": "캔버스에 유채 · 100호 · 2026",
+      "col": "#5e536d",
+      "n": "03",
+      "id": "HJ-03",
+      "src": "originals/HJ-03.jpg",
+      "sha256": "1fc1dde6a92c2265f296f7e2797fa0c12212f07dbc2658d6c1a49e19b70536da"
+    },
+    {
+      "n": "04",
+      "ko": "달구름",
+      "en": "Moon, Pink Clouds",
+      "cap": "Korean painting pigments on hanji · 116.7 × 91.0 cm · 2026",
+      "col": "#202944",
+      "series": "현대산수연구",
+      "id": "HJ-04",
+      "src": "originals/HJ-04.jpg",
+      "sha256": "8f61d75c4c9a30ebf2667dab1e4b1553be42ca56a09ee1ce642b144dd16438f1"
+    },
+    {
+      "n": "05",
+      "ko": "",
+      "en": "In the Sun",
+      "cap": "Korean painting pigments on hanji · 116.7 × 91.0 cm · 2026",
+      "col": "#ab8b89",
+      "series": "현대산수연구",
+      "id": "HJ-05",
+      "src": "originals/HJ-05.jpg",
+      "sha256": "00e112391324eb41494f57339c87fc94515da2e4698572ba0201796e56de1442"
+    },
+    {
+      "n": "06",
+      "ko": "",
+      "en": "In the Shade",
+      "cap": "Korean painting pigments on hanji · 116.7 × 91.0 cm · 2026",
+      "col": "#525c76",
+      "series": "현대산수연구",
+      "id": "HJ-06",
+      "src": "originals/HJ-06.jpg",
+      "sha256": "8815512d01a239d872a93ba5a66df8e57b0d1050e8367eb236e1df1f6e75658b"
+    },
+    {
+      "n": "07",
+      "ko": "",
+      "en": "Standing in the light",
+      "cap": "Korean painting pigments on hanji · 162.2 × 130.3 cm · 2026",
+      "col": "#858d79",
+      "series": "현대산수연구",
+      "id": "HJ-07",
+      "src": "originals/HJ-07.jpg",
+      "sha256": "cfe1e7515623ad44da7a3f878bb367748ba9d5350de466b06d31bd547014f3ad"
+    },
+    {
+      "n": "08",
+      "ko": "우에노 홍학",
+      "en": "Flamingos in Ueno",
+      "cap": "oil on hanji · 116.7 × 91.0 cm · 2026",
+      "col": "#a14e68",
+      "series": "현대산수연구",
+      "id": "HJ-08",
+      "src": "originals/HJ-08.jpg",
+      "sha256": "cd64ad133dad4770e0a910220914aeefc8c06273124493dac8dd7e7f632f3191"
+    },
+    {
+      "n": "09",
+      "ko": "동서울종합터미널",
+      "en": "Dong Seoul Bus Terminal",
+      "cap": "한지에 한국화물감 · 120호 · 2026",
+      "col": "#74746c",
+      "id": "HJ-09",
+      "src": "originals/HJ-09.jpg",
+      "sha256": "859b47d98f82c7a6b5b6bc0640b3693b61d5ec744b2c2b0c93454f3800744c8f"
+    },
+    {
+      "n": "10",
+      "ko": "매듭",
+      "en": "Knot",
+      "cap": "130.3 × 89.4 cm",
+      "col": "#463e49",
+      "id": "HJ-10",
+      "src": "originals/HJ-10.jpg",
+      "sha256": "c76503dde79f0fe0b3d779b7bfaebe271d721b0048ca9058f3fdfe64beac1062"
+    },
+    {
+      "n": "11",
+      "ko": "병쿤",
+      "en": "Profile at Trouble",
+      "cap": "Korean painting pigments on hanji · 162.2 × 130.3 cm · 2026",
+      "col": "#775b59",
+      "series": "현대산수연구",
+      "id": "HJ-11",
+      "src": "originals/HJ-11.jpg",
+      "sha256": "0ffb6813a8e4279afe0160c3faa0299ca60c2801feb2986a5385421e9f175f91"
+    },
+    {
+      "n": "12",
+      "ko": "꽁치의 상태변화",
+      "en": "Change of State of a Pacific Saury",
+      "cap": "Korean painting pigments on hanji · 130.3 × 97.0 cm · 2026",
+      "col": "#3a465c",
+      "series": "현대산수연구",
+      "id": "HJ-12",
+      "src": "originals/HJ-12.jpg",
+      "sha256": "98b4afa51b2133621f4b61f2482b18a043726dfb42644626c6abe37f5f377c20"
+    }
+  ],
+  "selected": [
+    "HJ-04",
+    "HJ-02",
+    "HJ-08",
+    "HJ-01"
+  ],
+  "portfolios": [
+    {
+      "title": "현대산수연구",
+      "ids": [
+        "HJ-04",
+        "HJ-05",
+        "HJ-06",
+        "HJ-07",
+        "HJ-08",
+        "HJ-11",
+        "HJ-12"
+      ]
+    }
+  ],
+  "statement": [
+    "나에게 일상은 생존과 버티기의 감각으로 다가온다. 그럼에도 이것을 지속할 수 있는 힘은 어디에서 나오는 것일지 궁금해졌다.",
+    "가끔 버겁거나 지칠 때 휴대전화의 사진첩을 열어 본다. 어디론가 떠났던 여행, 누군가와 함께했던 장소, 혼자 마주했던 풍경의 사진들을 다시 볼 때면 좋은 식사를 한 듯 기운이 난다.",
+    "그것들을 다시 볼 때 나는 그때의 사람, 장소, 풍경, 공기, 온도, 분위기, 냄새를 불러오며 시공간을 넘어서는 듯한 해방감을 느끼는지도 모른다.",
+    "그 이미지들 중에는 그리고 싶다는 생각을 일으키는 이미지들이 있다. 어떻게 그리면 좋을지 생각하는 일이 나에게 또 다른 힘을 준다.",
+    "나에게 잠시의 위안이 되었던 사진을 그림으로 만들어 갈 때 묘한 기분을 느낀다. 형용하기는 어렵지만, 여러 생각을 하며 작은 휴대전화 화면을 바라볼 때와는 다른 감각을 경험하는 시간이 된다.",
+    "그리다 어느 순간, 그림을 다시 마주할 때면 기억의 작은 조각들이 나를 다시 만드는것 같다."
+  ],
+  "email": ""
+}
