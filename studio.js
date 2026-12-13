@@ -85,6 +85,22 @@ function start(db){
     <p><button id="expand">⛶　${t('확대 보기','Enlarge','拡大')}</button></p>
     <img class="qr" src="${id}/qr.png" alt="QR"><br>
     <a download href="${id}/qr.png">QR ↓</a>　　 <button id="pdf">PDF / ${t('인쇄','Print','印刷')}</button></aside></article>`
+   if(w.id==='HJ-12'){
+     const img=$('.painting img')
+     img.onload=()=>{
+       img.onload=null
+       if(img.naturalWidth!==1152 || img.naturalHeight!==1536) return
+       // Align the photographed painting with the frame and omit the studio wall.
+       const canvas=document.createElement('canvas')
+       canvas.width=836
+       canvas.height=1124
+       const ctx=canvas.getContext('2d')
+       ctx.setTransform(1,-0.002,0.009,1,-177,-195)
+       ctx.drawImage(img,0,0)
+       img.src=canvas.toDataURL()
+     }
+     if(img.complete && img.naturalWidth) img.onload()
+   }
    $('.painting').onclick=$('#expand').onclick=()=>open(all,all.indexOf(w))
    $('#pdf').onclick=()=>window.print()
    return
