@@ -37,7 +37,7 @@ function fields(w){
  const medium = t(...(Object.values(materials).find(list=>list.includes(raw)) || [raw,raw,raw]))
  return {medium,year,size,caption:[medium,size.replace('호',t('호',' ho','号')),year].filter(Boolean).join(' · ')}
 }
-fetch('studio.json?v=hj06-title-20261215', {cache:'no-store'}).then(r=>r.json()).then(start).catch(error=>{
+fetch('studio.json?v=hj06-title-20261215b', {cache:'no-store'}).then(r=>r.json()).then(start).catch(error=>{
  console.error(error)
  main.insertAdjacentHTML('afterbegin','<p>Loading failed. <a href="">Retry</a></p>')
 })
