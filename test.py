@@ -24,6 +24,10 @@ with sync_playwright() as pw:
         p.click('[data-zoom="1"]')
         p.keyboard.press('ArrowRight')
         p.keyboard.press('Escape')
+        works = json.load(open('studio.json'))['works']
+        assert p.locator('.grid a').count() == len(works)
+        p.fill('input','HJ-22')
+        assert p.locator('.grid a').all_text_contents()[0].startswith('HJ-22')
         p.fill('input','balance')
         assert p.locator('.grid a').count()==1
         p.fill('input','')
@@ -56,7 +60,7 @@ with sync_playwright() as pw:
         p.goto(url+'projects/001/')
         p.wait_for_url(url+'#projects')
         p.wait_for_selector('#projects')
-        for w in json.load(open('studio.json'))['works']:
+        for w in works:
             p.goto(url+w['id']+'/')
             p.wait_for_selector('#pdf')
             p.wait_for_function('Array.from(document.images).every(i=>i.naturalWidth)')

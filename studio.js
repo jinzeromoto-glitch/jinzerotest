@@ -24,11 +24,11 @@ const image = (w,small=false) => `<img alt="${title(w)}" ${small?'loading="lazy"
 const arrows = `<button data-step="-1" aria-label="${t('이전','Previous','前')}">←</button><button data-step="1" aria-label="${t('다음','Next','次')}">→</button>`
 const pad = n => String(n).padStart(2,'0')
 const materials = {
- '장지에 유채':['장지에 유채','Oil on hanji','韓紙に油彩'],
+ '장지에 유채':['장지에 유채','Oil on jangji (Korean paper)','壮紙（韓紙）に油彩'],
  '유화':['유화','Oil','油彩'],
  '캔버스에 유채':['캔버스에 유채','Oil on canvas','キャンバスに油彩'],
  '한지에 한국화물감':['한지에 한국화물감','Korean painting pigments on hanji','韓紙に韓国画用絵具'],
- '장지에 채색':['장지에 채색','Korean painting pigments on hanji','韓紙に韓国画用絵具'],
+ '장지에 채색':['장지에 채색','Color on jangji (Korean paper)','壮紙（韓紙）に彩色'],
  'oil on hanji':['한지에 유채','Oil on hanji','韓紙に油彩']
 }
 function fields(w){
@@ -39,7 +39,7 @@ function fields(w){
  const medium = t(...(Object.values(materials).find(list=>list.includes(raw)) || [raw,raw,raw]))
  return {medium,year,size,caption:[medium,size.replace('호',t('호',' ho','号')),year].filter(Boolean).join(' · ')}
 }
-fetch('studio.json?v=hj06-title-20261215b', {cache:'no-store'}).then(r=>r.json()).then(start).catch(error=>{
+fetch('studio.json?v=hj22', {cache:'no-store'}).then(r=>r.json()).then(start).catch(error=>{
  console.error(error)
  main.insertAdjacentHTML('afterbegin','<p>Loading failed. <a href="">Retry</a></p>')
 })
