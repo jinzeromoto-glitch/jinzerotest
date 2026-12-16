@@ -42,13 +42,20 @@ with sync_playwright() as pw:
             if p.is_visible('#menu'):
                 p.click('#menu')
             p.click('nav a[href="./#projects"]')
-            p.click('#projects a')
-            p.wait_for_selector('.project-row')
-            assert p.inner_text('h1') == 'PROJECT 001'
-            assert p.get_attribute('html','lang') == lang
+            p.wait_for_url(url+'#projects')
+            assert not p.locator('#projects a').count()
+            assert 'PROJECT 001' not in p.inner_text('main')
+            if p.is_visible('#menu'):
+                p.click('#menu')
+            p.click('nav a[href="./#contact"]')
+            p.wait_for_url(url+'#contact')
+            email = 'jinzero.moto@gmail.com'
+            assert p.inner_text('#contact a') == email
+            assert p.get_attribute('#contact a','href') == 'mailto:'+email
             assert p.evaluate('document.body.scrollWidth<=innerWidth && document.body.classList.contains("dark")')
-            p.click('main a')
-            p.wait_for_selector('#projects a')
+        p.goto(url+'projects/001/')
+        p.wait_for_url(url+'#projects')
+        p.wait_for_selector('#projects')
         for w in json.load(open('studio.json'))['works']:
             p.goto(url+w['id']+'/')
             p.wait_for_selector('#pdf')

@@ -47,9 +47,7 @@ function start(db){
  const all = db.works, find = key => all.find(w=>w.id===key)
  const selected = db.selected.map(find)
  let current = 0, group = all, zoom = 1
- const project = document.body.dataset.project
- const pending = t('프로젝트 자료 준비 중','Project documentation in preparation','プロジェクト資料を準備中です')
- const route = project ? 'projects' : id ? 'works' : location.hash.slice(1)||'home'
+ const route = id ? 'works' : location.hash.slice(1)||'home'
  $('header').innerHTML = `<a class="logo" href="./">HEO JINYOUNG</a>
  <nav>${routes.map((r,i)=>`<a class="${route===r?'active':''}" href="./#${r}" title="${names[i]}">${lang==="ja"?names[i]:labels[i]}</a>`).join('')}</nav>
  <select id="lang" aria-label="Language">${['ko','en','ja'].map(l=>`<option value="${l}">${l.toUpperCase()}</option>`).join('')}</select>
@@ -58,12 +56,6 @@ function start(db){
  $('#lang').value = lang
  $('#lang').onchange = e=>{localStorage.lang=e.target.value;location.reload()}
  $('#theme').onclick = ()=>{document.body.classList.toggle('dark');localStorage.theme=document.body.className}
- if(project){
-   main.innerHTML=`<section><a href="./#projects">← ${names[2]}</a>
-     <h1>PROJECT ${esc(project)}</h1>
-     <div class="project-row"><span>HEO JINYOUNG</span><small>${pending}</small></div></section>`
-   return
- }
  const grid = list => list.map(w=>`<a href="${w.id}/">${image(w,true)}<b>${title(w)}</b><small>${esc(fields(w).caption)}</small></a>`).join('')
  const open = (list,n) => {
    group=list; current=n; zoom=1
@@ -117,7 +109,7 @@ function start(db){
  ${filter('year',t('연도','Year','制作年'))}${filter('medium',t('재료','Medium','素材'))}
  <button id="compare">${compare} ＋</button><output></output></div>
  <div id="scale" hidden></div><div class="grid"></div>`)+
- section(2,`<a class="project-row" href="projects/001/"><span>PROJECT 001</span><small>${pending}</small><span aria-hidden="true">↗</span></a>`)+
+ section(2,t('현재 공개된 프로젝트가 없습니다.','No projects are currently available.','現在公開中のプロジェクトはありません。'))+
  section(3,`<div class="text"><small>현대산수연구 · Paintings 2026 · Heo Jin Yeong</small><h3>Artist Statement</h3>${db.statement.map(s=>'<p lang="ko">'+esc(s)+'</p>').join('')}</div>`)+
  section(4,db.email?`<a href="mailto:${esc(db.email)}">${esc(db.email)}</a>`:t('공개된 연락처가 없습니다.','No public contact listed.','連絡先は未掲載です。'))+
  '<footer>© 2026 HEO JINYOUNG <a href="./#home">↑ TOP</a></footer>'
