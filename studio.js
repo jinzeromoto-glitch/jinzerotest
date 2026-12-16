@@ -24,9 +24,11 @@ const image = (w,small=false) => `<img alt="${title(w)}" ${small?'loading="lazy"
 const arrows = `<button data-step="-1" aria-label="${t('이전','Previous','前')}">←</button><button data-step="1" aria-label="${t('다음','Next','次')}">→</button>`
 const pad = n => String(n).padStart(2,'0')
 const materials = {
+ '장지에 유채':['장지에 유채','Oil on hanji','韓紙に油彩'],
  '유화':['유화','Oil','油彩'],
  '캔버스에 유채':['캔버스에 유채','Oil on canvas','キャンバスに油彩'],
  '한지에 한국화물감':['한지에 한국화물감','Korean painting pigments on hanji','韓紙に韓国画用絵具'],
+ '장지에 채색':['장지에 채색','Korean painting pigments on hanji','韓紙に韓国画用絵具'],
  'oil on hanji':['한지에 유채','Oil on hanji','韓紙に油彩']
 }
 function fields(w){
