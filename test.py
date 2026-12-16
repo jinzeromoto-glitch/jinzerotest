@@ -33,12 +33,22 @@ with sync_playwright() as pw:
         assert p.locator('.grid a').count()==7
         p.click('#compare')
         assert p.locator('figure img').count()==2
-        p.click('.show')
+        p.click('.painting')
         p.click('#close')
         p.click('#theme')
         for lang in ['ja','en','ko']:
             p.select_option('#lang',lang)
             p.wait_for_function(f'document.documentElement.lang=="{lang}" && !!document.querySelector(".grid")')
+            if p.is_visible('#menu'):
+                p.click('#menu')
+            p.click('nav a[href="./#projects"]')
+            p.click('#projects a')
+            p.wait_for_selector('.project-row')
+            assert p.inner_text('h1') == 'PROJECT 001'
+            assert p.get_attribute('html','lang') == lang
+            assert p.evaluate('document.body.scrollWidth<=innerWidth && document.body.classList.contains("dark")')
+            p.click('main a')
+            p.wait_for_selector('#projects a')
         for w in json.load(open('studio.json'))['works']:
             p.goto(url+w['id']+'/')
             p.wait_for_selector('#pdf')
