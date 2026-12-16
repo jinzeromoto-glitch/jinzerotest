@@ -5,10 +5,10 @@ const t = (ko,en,ja) => ({ko,en,ja})[lang]
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 document.documentElement.lang = lang
 document.body.className = localStorage.theme || ''
-const routes = ['home','works','exhibitions','notes','about','contact']
-const labels = ['Selected Works','Artwork Archive','Online Exhibitions','Research & Notes','About / CV','Contact']
-const names = t(['선정 작품','작품 아카이브','온라인 전시','연구 및 노트','작가 소개','연락처'],labels,
- ['選定作品','作品一覧','オンライン展示','研究とノート','プロフィール','お問い合わせ'])
+const routes = ['home','works','notes','about','contact']
+const labels = ['Selected Works','Artwork Archive','Research & Notes','About / CV','Contact']
+const names = t(['선정 작품','작품 아카이브','연구 및 노트','작가 소개','연락처'],labels,
+ ['選定作品','作品一覧','研究とノート','プロフィール','お問い合わせ'])
 const title = w => esc(w[lang] || w.en)
 // Frame the photographed painting consistently in every gallery view.
 function frameSaury(img) {
@@ -107,10 +107,9 @@ function start(db){
  ${filter('year',t('연도','Year','制作年'))}${filter('medium',t('재료','Medium','素材'))}
  <button id="compare">${compare} ＋</button><output></output></div>
  <div id="scale" hidden></div><div class="grid"></div>`)+
- section(2,db.portfolios.map((p,i)=>`<button class="show" data-index="${i}">${image(find(p.ids[0]),true)}<span>${esc(p.title)}</span> ${pad(p.ids.length)}　↗</button>`).join(''))+
- section(3,`<div class="text"><small>현대산수연구 · Paintings 2026 · Heo Jin Yeong</small><h3>Artist Statement</h3>${db.statement.map(s=>'<p lang="ko">'+esc(s)+'</p>').join('')}</div>`)+
- section(4,`<div class="text"><h3>허진영　Jinyoung Heo</h3>${t('회화작가.<br>세종대학교 회화과 한국화 전공 재학.','Painter based in Seoul, Korea.<br>Currently studying Korean painting at Sejong University.','ソウルを拠点とする画家。世宗大学校で韓国画を専攻。')}</div>`)+
- section(5,db.email?`<a href="mailto:${esc(db.email)}">${esc(db.email)}</a>`:t('공개된 연락처가 없습니다.','No public contact listed.','連絡先は未掲載です。'))+
+ section(2,`<div class="text"><small>현대산수연구 · Paintings 2026 · Heo Jin Yeong</small><h3>Artist Statement</h3>${db.statement.map(s=>'<p lang="ko">'+esc(s)+'</p>').join('')}</div>`)+
+ section(3,`<div class="text"><h3>허진영　Jinyoung Heo</h3>${t('회화작가.<br>세종대학교 회화과 한국화 전공 재학.','Painter based in Seoul, Korea.<br>Currently studying Korean painting at Sejong University.','ソウルを拠点とする画家。世宗大学校で韓国画を専攻。')}</div>`)+
+ section(4,db.email?`<a href="mailto:${esc(db.email)}">${esc(db.email)}</a>`:t('공개된 연락처가 없습니다.','No public contact listed.','連絡先は未掲載です。'))+
  '<footer>© 2026 HEO JINYOUNG <a href="./#home">↑ TOP</a></footer>'
  let slide=0
  function hero(n){
@@ -125,7 +124,6 @@ function start(db){
    $('.painting').onclick=()=>open(selected,n)
  }
  hero(0)
- document.querySelectorAll('.show').forEach(b=>b.onclick=()=>open(db.portfolios[b.dataset.index].ids.map(find),0))
  function search(){
    const q=$('input').value.trim().toLowerCase()
    const list=all.filter(w=>[w.ko,w.en,w.ja,w.id].join(' ').toLowerCase().includes(q)&&
