@@ -27,14 +27,16 @@ with sync_playwright() as pw:
         works = json.load(open('studio.json'))['works']
         assert p.locator('.grid a').count() == len(works)
         p.fill('input','HJ-22')
-        assert p.locator('.grid a').all_text_contents()[0].startswith('HJ-22')
+        assert p.locator('.grid a').get_attribute('href') == 'HJ-22/'
+        assert p.locator('.grid b').inner_text() == '보리'
+        assert not p.locator('#scale option[value="HJ-19"]').count()
         p.fill('input','balance')
         assert p.locator('.grid a').count()==1
         p.fill('input','')
         p.select_option('#year','2026')
-        assert p.locator('.grid a').count()==11
+        assert p.locator('.grid a').count()==18
         p.select_option('#medium','한지에 한국화물감')
-        assert p.locator('.grid a').count()==7
+        assert p.locator('.grid a').count()==11
         p.click('#compare')
         assert p.locator('figure img').count()==2
         p.click('.painting')
@@ -43,6 +45,8 @@ with sync_playwright() as pw:
         for lang in ['ja','en','ko']:
             p.select_option('#lang',lang)
             p.wait_for_function(f'document.documentElement.lang=="{lang}" && !!document.querySelector(".grid")')
+            estimate = {'ko':'F형 규격 추정','en':'F-format estimate','ja':'F規格による推定'}
+            assert estimate[lang] in p.locator('.grid a[href="HJ-19/"]').inner_text()
             if p.is_visible('#menu'):
                 p.click('#menu')
             p.click('nav a[href="./#projects"]')

@@ -29,7 +29,7 @@ def page(key, title, description, work, content):
 <meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
-<script defer src="studio.js?v=hj22"></script></head>
+<script defer src="studio.js?v=portfolio22"></script></head>
 <body data-id="{key.rstrip('/')}"><header></header><main>{content}</main><dialog></dialog></body></html>
 """)
 

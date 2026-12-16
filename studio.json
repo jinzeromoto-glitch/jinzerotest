@@ -35,7 +35,7 @@
       "n": "04",
       "ko": "달구름",
       "en": "Moon, Pink Clouds",
-      "cap": "Korean painting pigments on hanji · 116.7 × 91.0 cm · 2026",
+      "cap": "한지에 한국화물감 · 116.7 × 91.0 cm · 2026",
       "col": "#202944",
       "series": "현대산수연구",
       "id": "HJ-04",
@@ -46,7 +46,7 @@
       "n": "05",
       "ko": "",
       "en": "In the Sun",
-      "cap": "Korean painting pigments on hanji · 116.7 × 91.0 cm · 2026",
+      "cap": "한지에 한국화물감 · 116.7 × 91.0 cm · 2026",
       "col": "#ab8b89",
       "series": "현대산수연구",
       "id": "HJ-05",
@@ -56,8 +56,8 @@
     {
       "n": "06",
       "ko": "",
-      "en": "Time in a bottle",
-      "cap": "Korean painting pigments on hanji · 116.7 × 91.0 cm · 2026",
+      "en": "Time in a Bottle",
+      "cap": "한지에 한국화물감 · 116.7 × 91.0 cm · 2026",
       "col": "#525c76",
       "series": "현대산수연구",
       "id": "HJ-06",
@@ -67,8 +67,8 @@
     {
       "n": "07",
       "ko": "",
-      "en": "Standing in the light",
-      "cap": "Korean painting pigments on hanji · 162.2 × 130.3 cm · 2026",
+      "en": "Standing in the Light",
+      "cap": "한지에 한국화물감 · 162.2 × 130.3 cm · 2026",
       "col": "#858d79",
       "series": "현대산수연구",
       "id": "HJ-07",
@@ -101,7 +101,7 @@
       "n": "10",
       "ko": "매듭",
       "en": "Knot",
-      "cap": "장지에 채색 · 130.3 × 89.4 cm",
+      "cap": "장지에 채색 · 130.3 × 89.4 cm · 2026",
       "col": "#463e49",
       "id": "HJ-10",
       "src": "originals/HJ-10.jpg",
@@ -111,7 +111,7 @@
       "n": "11",
       "ko": "병쿤",
       "en": "Profile at Trouble",
-      "cap": "Korean painting pigments on hanji · 162.2 × 130.3 cm · 2026",
+      "cap": "한지에 한국화물감 · 162.2 × 130.3 cm · 2026",
       "col": "#775b59",
       "series": "현대산수연구",
       "id": "HJ-11",
@@ -122,7 +122,7 @@
       "n": "12",
       "ko": "꽁치의 상태변화",
       "en": "Change of State of a Pacific Saury",
-      "cap": "Korean painting pigments on hanji · 130.3 × 97.0 cm · 2026",
+      "cap": "한지에 한국화물감 · 130.3 × 97.0 cm · 2026",
       "col": "#3a465c",
       "series": "현대산수연구",
       "id": "HJ-12",
@@ -130,84 +130,94 @@
       "sha256": "98b4afa51b2133621f4b61f2482b18a043726dfb42644626c6abe37f5f377c20"
     },
     {
-      "en": "HJ-13",
-      "cap": "",
+      "en": "Asahidake",
+      "cap": "한지에 한국화물감 · 116.8 × 91.0 cm · 2026",
       "n": "13",
       "id": "HJ-13",
       "src": "originals/HJ-13.jpg",
-      "sha256": "b88df33da582521ca28c554b9939c23c834ffe871f4d8eaa0d8428507f32d2c0"
+      "sha256": "b88df33da582521ca28c554b9939c23c834ffe871f4d8eaa0d8428507f32d2c0",
+      "ko": "아사히다케"
     },
     {
-      "en": "HJ-14",
-      "cap": "",
+      "en": "Veil",
+      "cap": "한지에 한국화물감 · 116.8 × 91.0 cm · 2026",
       "n": "14",
       "id": "HJ-14",
       "src": "originals/HJ-14.jpg",
-      "sha256": "b3d6cc851bba2e2ebcc50ee08b7c863c6e7c057c6571b38382ecb64bc5a9f245"
+      "sha256": "b3d6cc851bba2e2ebcc50ee08b7c863c6e7c057c6571b38382ecb64bc5a9f245",
+      "ko": "베일"
     },
     {
-      "en": "HJ-15",
-      "cap": "",
+      "en": "Lion Door Knocker",
+      "cap": "한지에 한국화물감 · 72.7 × 60.6 cm · 2026",
       "n": "15",
       "id": "HJ-15",
       "src": "originals/HJ-15.jpg",
-      "sha256": "ddf29a202af6f0c11388034bf3a7cb4c6207789e7bf36d94c3defedd2fe7dd21"
+      "sha256": "ddf29a202af6f0c11388034bf3a7cb4c6207789e7bf36d94c3defedd2fe7dd21",
+      "ko": "사자문"
     },
     {
-      "en": "HJ-16",
-      "cap": "",
+      "en": "Ink Study of Laocoön",
+      "cap": "한지에 먹 · 162.2 × 130.3 cm · 2026",
       "n": "16",
       "id": "HJ-16",
       "src": "originals/HJ-16.jpg",
-      "sha256": "1478fc463646138f24c40c5c109203ff1c113629290d489eaee907499ec82b19"
+      "sha256": "1478fc463646138f24c40c5c109203ff1c113629290d489eaee907499ec82b19",
+      "ko": "라오콘수묵습작"
     },
     {
-      "en": "HJ-17",
-      "cap": "",
+      "en": "Choice",
+      "cap": "한지에 호분, 수묵, 채색 · 130.3 × 162.2 cm · 2026",
       "n": "17",
       "id": "HJ-17",
       "src": "originals/HJ-17.jpg",
-      "sha256": "c1e1ce1d665e3613326b4998279a814714222605963039a4c1a4fd2b544326c4"
+      "sha256": "c1e1ce1d665e3613326b4998279a814714222605963039a4c1a4fd2b544326c4",
+      "ko": "선택"
     },
     {
-      "en": "HJ-18",
-      "cap": "",
+      "en": "Kimchi",
+      "cap": "한지에 한국화물감 · 116.8 × 91.0 cm · 2026",
       "n": "18",
       "id": "HJ-18",
       "src": "originals/HJ-18.jpg",
-      "sha256": "278be19d04f12d76b37caecd8898a83b074226e04cc4bf3e48702078f3df4fa8"
+      "sha256": "278be19d04f12d76b37caecd8898a83b074226e04cc4bf3e48702078f3df4fa8",
+      "ko": "김치"
     },
     {
-      "en": "HJ-19",
-      "cap": "",
+      "en": "Bangsangssi Mask",
+      "cap": "나무패널에 먹, 유화 · 34.8 × 27.3 cm (F형 규격 추정) · 2025",
       "n": "19",
       "id": "HJ-19",
       "src": "originals/HJ-19.jpg",
-      "sha256": "07205a946e3268cb747e6ea585d84ed172c7ecdac7c3fcd0fe9a4fb1a0f7f863"
+      "sha256": "07205a946e3268cb747e6ea585d84ed172c7ecdac7c3fcd0fe9a4fb1a0f7f863",
+      "ko": "방상씨탈"
     },
     {
-      "en": "HJ-20",
-      "cap": "",
+      "en": "Generations",
+      "cap": "한지에 한국화물감 · 72.7 × 60.6 cm · 2025",
       "n": "20",
       "id": "HJ-20",
       "src": "originals/HJ-20.jpg",
-      "sha256": "650e4accc849e5a735a9afccee96d45142dd63cd0bebb4456b82a6bc38759d9a"
+      "sha256": "650e4accc849e5a735a9afccee96d45142dd63cd0bebb4456b82a6bc38759d9a",
+      "ko": "세대"
     },
     {
-      "en": "HJ-21",
-      "cap": "",
+      "en": "Evening",
+      "cap": "한지에 한국화물감 · 162.2 × 130.3 cm · 2025",
       "n": "21",
       "id": "HJ-21",
       "src": "originals/HJ-21.jpg",
-      "sha256": "89ea297eb219e3c8eb51d811f525f356a2563f7c199d5cc6c8009a218c7b94bd"
+      "sha256": "89ea297eb219e3c8eb51d811f525f356a2563f7c199d5cc6c8009a218c7b94bd",
+      "ko": "저녁"
     },
     {
-      "en": "HJ-22",
-      "cap": "",
+      "en": "Barley",
+      "cap": "한지에 한국화물감 · 116.8 × 91.0 cm · 2025",
       "n": "22",
       "id": "HJ-22",
       "src": "originals/HJ-22.jpg",
-      "sha256": "8f187247f3a3cd1b36b5186614b38239cb6b973eaba1cd6eafffbe89666e6bdc"
+      "sha256": "8f187247f3a3cd1b36b5186614b38239cb6b973eaba1cd6eafffbe89666e6bdc",
+      "ko": "보리"
     }
   ],
   "selected": [
