@@ -269,5 +269,80 @@
       "写真やデジタルイメージが記憶の保存と伝達を担う時代において、絵画の役割を問う。イメージを絵画へと変換する過程で生じる知覚と感情の変化に関心を寄せる。",
       "個人の経験を出発点とする絵画が他者の経験と関係を結ぶことができるのか、そして絵画が人間の生にどのような力として作用しうるのかを探究する。"
     ]
+  },
+  "cv": {
+    "exhibitions": [
+      {
+        "venue": {
+          "ko": "갤러리 디아트떼 청담",
+          "en": "Gallery The ARTE",
+          "ja": "Gallery The ARTE"
+        },
+        "location": {
+          "ko": "서울 청담",
+          "en": "Cheongdam, Seoul",
+          "ja": "ソウル・清潭"
+        },
+        "details": {
+          "ko": "《아파트》 · 장지에 채색 · 100호",
+          "en": "Apartment · Pigments on Jangji · 100 ho",
+          "ja": "《アパート》・壮紙に彩色・100号"
+        }
+      },
+      {
+        "venue": {
+          "ko": "컬러하우스",
+          "en": "Colorhouse",
+          "ja": "Colorhouse"
+        },
+        "location": {
+          "ko": "서울 연남동",
+          "en": "Yeonnam, Seoul",
+          "ja": "ソウル・延南洞"
+        },
+        "details": {
+          "ko": "순지에 채색 · 2호 작품 4점",
+          "en": "Pigments on Sunji (Hanji) · Four 2-ho works",
+          "ja": "純紙（韓紙）に彩色・2号作品4点"
+        }
+      },
+      {
+        "venue": {
+          "ko": "더 크레딧",
+          "en": "The Credit",
+          "ja": "The Credit"
+        },
+        "location": {
+          "ko": "서울 중구",
+          "en": "Jung-gu, Seoul",
+          "ja": "ソウル・中区"
+        },
+        "details": {
+          "ko": "장지에 채색 · 10호 작품 1점",
+          "en": "Pigments on Jangji · One 10-ho work",
+          "ja": "壮紙に彩色・10号作品1点"
+        }
+      }
+    ],
+    "awards": [
+      {
+        "competition": {
+          "ko": "아주국제미술대전",
+          "en": "Aju International Art Competition (아주국제미술대전)",
+          "ja": "アジュ国際美術展（아주국제미술대전）"
+        },
+        "award": {
+          "ko": "특선",
+          "en": "Special Selection (특선)",
+          "ja": "特選"
+        },
+        "category": {
+          "ko": "한국화 일반부문",
+          "en": "Korean painting · General category",
+          "ja": "韓国画・一般部門"
+        },
+        "workId": "HJ-20"
+      }
+    ]
   }
 }

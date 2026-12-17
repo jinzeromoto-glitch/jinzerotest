@@ -61,6 +61,17 @@ with sync_playwright() as pw:
             assert 'PROJECT 001' not in p.inner_text('main')
             if p.is_visible('#menu'):
                 p.click('#menu')
+            p.click('nav a[href="./#cv"]')
+            p.wait_for_url(url+'#cv')
+            assert p.locator('#cv .cv-group').count() == 2
+            assert p.locator('#cv .cv-records li').count() == 4
+            assert p.locator('#cv a[href="HJ-20/"]').count() == 1
+            assert p.locator('#cv h2').inner_text() == {'ko':'전시·수상','en':'Exhibitions & Awards','ja':'展覧会・受賞歴'}[lang]
+            for record in data['cv']['exhibitions']:
+                assert record['venue'][lang] in p.inner_text('#cv')
+            assert data['cv']['awards'][0]['award'][lang] in p.inner_text('#cv')
+            if p.is_visible('#menu'):
+                p.click('#menu')
             p.click('nav a[href="./#contact"]')
             p.wait_for_url(url+'#contact')
             email = 'jinzero.moto@gmail.com'

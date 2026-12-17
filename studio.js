@@ -5,10 +5,10 @@ const t = (ko,en,ja) => ({ko,en,ja})[lang]
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 document.documentElement.lang = lang
 document.body.className = localStorage.theme || ''
-const routes = ['home','works','projects','notes','contact']
-const labels = ['Selected Works','Artwork Archive','Projects','Research & Notes','Contact']
-const names = t(['선정 작품','작품 아카이브','프로젝트','연구 및 노트','연락처'],labels,
- ['選定作品','作品一覧','プロジェクト','研究とノート','お問い合わせ'])
+const routes = ['home','works','projects','notes','cv','contact']
+const labels = ['Selected Works','Artwork Archive','Projects','Research & Notes','Exhibitions & Awards','Contact']
+const names = t(['선정 작품','작품 아카이브','프로젝트','연구 및 노트','전시·수상','연락처'],labels,
+ ['選定作品','作品一覧','プロジェクト','研究とノート','展覧会・受賞歴','お問い合わせ'])
 const title = w => esc(w[lang] || w.en)
 // Frame the photographed painting consistently in every gallery view.
 function frameSaury(img) {
@@ -43,7 +43,7 @@ function fields(w){
  const medium = t(...(Object.values(materials).find(list=>list.includes(raw)) || [raw,raw,raw]))
  return {medium,year,size,caption:[medium,size.replace('호',t('호',' ho','号')),year].filter(Boolean).join(' · ')}
 }
-fetch('studio.json?v=portfolio22', {cache:'no-store'}).then(r=>r.json()).then(start).catch(error=>{
+fetch('studio.json?v=cv20261218', {cache:'no-store'}).then(r=>r.json()).then(start).catch(error=>{
  console.error(error)
  main.insertAdjacentHTML('afterbegin','<p>Loading failed. <a href="">Retry</a></p>')
 })
@@ -53,7 +53,7 @@ function start(db){
  let current = 0, group = all, zoom = 1
  const route = id ? 'works' : location.hash.slice(1)||'home'
  $('header').innerHTML = `<a class="logo" href="./">HEO JINYOUNG</a>
- <nav>${routes.map((r,i)=>`<a class="${route===r?'active':''}" href="./#${r}" title="${names[i]}">${lang==="ja"?names[i]:labels[i]}</a>`).join('')}</nav>
+ <nav>${routes.map((r,i)=>`<a class="${route===r?'active':''}" href="./#${r}" title="${names[i]}">${lang==="ja"||r==="cv"?names[i]:labels[i]}</a>`).join('')}</nav>
  <select id="lang" aria-label="Language">${['ko','en','ja'].map(l=>`<option value="${l}">${l.toUpperCase()}</option>`).join('')}</select>
  <button id="theme" aria-label="${t('테마','Theme','テーマ')}">◐</button><button id="menu" aria-expanded="false">☰</button>`
  $('#menu').onclick = e=>e.target.setAttribute('aria-expanded',$('nav').classList.toggle('open'))
@@ -111,6 +111,18 @@ function start(db){
  const statementLabel = ({ko:'작가노트',en:'Artist Statement',ja:'アーティスト・ステートメント'})[statementLang]
  const statementTitle = db.statementTitle?.[statementLang] || statementLabel
  const statementParagraphs = db.statementTranslations?.[statementLang] || db.statement
+ const local = value => esc(value?.[lang] || value?.ko || value?.en || '')
+ const cv = db.cv || {}
+ const groupTitle = t('단체전','Group Exhibitions','グループ展')
+ const awardTitle = t('수상','Awards','受賞歴')
+ const records = (items, html) => `<ul class="cv-records">${items.map(html).join('')}</ul>`
+ const dateLabel = record => record.date ? `<p class="cv-date">${esc(record.date)}</p>` : ''
+ const exhibitions = records(cv.exhibitions || [], entry => `<li>${dateLabel(entry)}<div><h4>${entry.title ? local(entry.title) : local(entry.venue)}</h4><p>${entry.title ? local(entry.venue) + ' · ' : ''}${local(entry.location)}</p>${entry.details ? `<p>${local(entry.details)}</p>` : ''}</div></li>`)
+ const awards = records(cv.awards || [], entry => {
+   const w = find(entry.workId)
+   return `<li>${dateLabel(entry)}<div><h4>${local(entry.competition)}</h4><p>${local(entry.award)} · ${local(entry.category)}</p>${w ? `<p>${t('수상작','Awarded work','受賞作品')}: <a href="${esc(w.id)}/">${title(w)}</a></p>` : ''}</div></li>`
+ })
+ const cvSection = `<section id="cv"><h2>${t('전시·수상','Exhibitions & Awards','展覧会・受賞歴')}</h2><div class="cv-group"><h3>${groupTitle}</h3>${exhibitions}</div><div class="cv-group"><h3>${awardTitle}</h3>${awards}</div></section>`
  const compare=t('크기 비교','Compare sizes','サイズ比較')
  main.innerHTML=`<div id="home"></div>`+section(1,`
  <div class="bar"><input type="search" placeholder="${t('작품명 검색','Search titles','作品名検索')}">
@@ -119,7 +131,8 @@ function start(db){
  <div id="scale" hidden></div><div class="grid"></div>`)+
  section(2,t('현재 공개된 프로젝트가 없습니다.','No projects are currently available.','現在公開中のプロジェクトはありません。'))+
  section(3,`<div class="text" lang="${statementLang}"><small>2026.10–12 · HEO JINYOUNG</small><h3>${esc(statementTitle)}</h3>${statementParagraphs.map(s=>'<p>'+esc(s)+'</p>').join('')}</div>`)+
- section(4,db.email?`<a href="mailto:${esc(db.email)}">${esc(db.email)}</a>`:t('공개된 연락처가 없습니다.','No public contact listed.','連絡先は未掲載です。'))+
+ cvSection+
+ section(5,db.email?`<a href="mailto:${esc(db.email)}">${esc(db.email)}</a>`:t('공개된 연락처가 없습니다.','No public contact listed.','連絡先は未掲載です。'))+
  '<footer>© 2026 HEO JINYOUNG <a href="./#home">↑ TOP</a></footer>'
  let slide=0
  function hero(n){

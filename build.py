@@ -13,7 +13,7 @@ for group in [db['selected'], *(p['ids'] for p in db['portfolios'])]:
 
 def page(key, title, description, work, content):
     prefix = '../' if key else './'
-    script_version = 'portfolio22' if key else 'statement2026q4r2'
+    script_version = 'cv20261218'
     url = base + key
     image = base + work['src']
     Path(key, 'index.html').write_text(f"""<!doctype html>
@@ -29,7 +29,7 @@ def page(key, title, description, work, content):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={script_version}">
 <script defer src="studio.js?v={script_version}"></script></head>
 <body data-id="{key.rstrip('/')}"><header></header><main>{content}</main><dialog></dialog></body></html>
 """)

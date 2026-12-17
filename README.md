@@ -18,6 +18,10 @@ python -m http.server 8000
 
 http://localhost:8000/ 에서 확인하고 studio.json, 원본, 관리번호 폴더 전체와 index.html을 함께 커밋합니다. 작품별 폴더에는 정적 페이지, 무손실 WebP 미리보기, QR이 있습니다. 공유 주소는 build.py의 base에 지정한 GitHub Pages 기본 경로입니다. 도메인을 바꾸면 base를 변경하고 다시 생성하세요. 인쇄용 QR은 배포 후 연결을 확인하세요.
 
+## 전시·수상 기록
+
+`studio.json`의 `cv.exhibitions`와 `cv.awards`에 기록을 추가합니다. 각 표기 필드는 `ko`, `en`, `ja`를 함께 관리합니다. 단체전의 `venue`, `location`, 선택 필드 `title`, `details` 및 수상의 `competition`, `award`, `category`, `workId`를 기입합니다. 정확한 개최·수상일이 확인된 경우에만 `date`를 추가합니다. `workId`는 실제 작품 관리번호를 사용합니다. 예정 전시나 미확인 수상은 완료 이력에 등록하지 않습니다.
+
 ## 관람 및 검증
 
 - 작품 제목으로 상세 페이지를 열고 PDF / 인쇄에서 PDF로 저장합니다. 작품 이미지를 누르면 원본 확대와 방향키 이동을 사용할 수 있습니다.
