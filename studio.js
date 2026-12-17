@@ -107,6 +107,10 @@ function start(db){
  }
  const section=(i,body)=>`<section id="${routes[i]}"><small>0${i+1}　/　${names[i]}</small><h2>${labels[i]}</h2>${body}</section>`
  const filter=(key,label)=>`<select id="${key}" aria-label="${label}"><option value="">${label}</option>${[...new Set(all.map(w=>fields(w)[key]))].filter(Boolean).map(v=>`<option>${esc(v)}</option>`).join('')}</select>`
+ const statementLang = lang !== 'ko' && db.statementTranslations?.[lang] ? lang : 'ko'
+ const statementLabel = ({ko:'작가노트',en:'Artist Statement',ja:'アーティスト・ステートメント'})[statementLang]
+ const statementTitle = db.statementTitle?.[statementLang] || statementLabel
+ const statementParagraphs = db.statementTranslations?.[statementLang] || db.statement
  const compare=t('크기 비교','Compare sizes','サイズ比較')
  main.innerHTML=`<div id="home"></div>`+section(1,`
  <div class="bar"><input type="search" placeholder="${t('작품명 검색','Search titles','作品名検索')}">
@@ -114,7 +118,7 @@ function start(db){
  <button id="compare">${compare} ＋</button><output></output></div>
  <div id="scale" hidden></div><div class="grid"></div>`)+
  section(2,t('현재 공개된 프로젝트가 없습니다.','No projects are currently available.','現在公開中のプロジェクトはありません。'))+
- section(3,`<div class="text"><small>현대산수연구 · Paintings 2026 · Heo Jin Yeong</small><h3>Artist Statement</h3>${db.statement.map(s=>'<p lang="ko">'+esc(s)+'</p>').join('')}</div>`)+
+ section(3,`<div class="text" lang="${statementLang}"><small>${esc(statementLabel)} · 2026.10–12 · HEO JINYOUNG</small><h3>${esc(statementTitle)}</h3>${statementParagraphs.map(s=>'<p>'+esc(s)+'</p>').join('')}</div>`)+
  section(4,db.email?`<a href="mailto:${esc(db.email)}">${esc(db.email)}</a>`:t('공개된 연락처가 없습니다.','No public contact listed.','連絡先は未掲載です。'))+
  '<footer>© 2026 HEO JINYOUNG <a href="./#home">↑ TOP</a></footer>'
  let slide=0

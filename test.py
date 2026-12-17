@@ -45,6 +45,12 @@ with sync_playwright() as pw:
         for lang in ['ja','en','ko']:
             p.select_option('#lang',lang)
             p.wait_for_function(f'document.documentElement.lang=="{lang}" && !!document.querySelector(".grid")')
+            data = json.load(open('studio.json'))
+            paragraphs = data['statement'] if lang == 'ko' else data['statementTranslations'][lang]
+            assert p.get_attribute('#notes .text', 'lang') == lang
+            assert p.locator('#notes h3').inner_text() == data['statementTitle'][lang]
+            assert p.locator('#notes p').all_inner_texts() == paragraphs
+            assert '현대산수연구' not in p.inner_text('#notes')
             estimate = {'ko':'F형 규격 추정','en':'F-format estimate','ja':'F規格による推定'}
             assert estimate[lang] in p.locator('.grid a[href="HJ-19/"]').inner_text()
             if p.is_visible('#menu'):
