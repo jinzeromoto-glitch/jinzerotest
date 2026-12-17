@@ -13,7 +13,7 @@ for group in [db['selected'], *(p['ids'] for p in db['portfolios'])]:
 
 def page(key, title, description, work, content):
     prefix = '../' if key else './'
-    script_version = 'portfolio22' if key else 'statement2026q4'
+    script_version = 'portfolio22' if key else 'statement2026q4r2'
     url = base + key
     image = base + work['src']
     Path(key, 'index.html').write_text(f"""<!doctype html>

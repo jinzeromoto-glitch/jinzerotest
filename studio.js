@@ -118,7 +118,7 @@ function start(db){
  <button id="compare">${compare} ＋</button><output></output></div>
  <div id="scale" hidden></div><div class="grid"></div>`)+
  section(2,t('현재 공개된 프로젝트가 없습니다.','No projects are currently available.','現在公開中のプロジェクトはありません。'))+
- section(3,`<div class="text" lang="${statementLang}"><small>${esc(statementLabel)} · 2026.10–12 · HEO JINYOUNG</small><h3>${esc(statementTitle)}</h3>${statementParagraphs.map(s=>'<p>'+esc(s)+'</p>').join('')}</div>`)+
+ section(3,`<div class="text" lang="${statementLang}"><small>2026.10–12 · HEO JINYOUNG</small><h3>${esc(statementTitle)}</h3>${statementParagraphs.map(s=>'<p>'+esc(s)+'</p>').join('')}</div>`)+
  section(4,db.email?`<a href="mailto:${esc(db.email)}">${esc(db.email)}</a>`:t('공개된 연락처가 없습니다.','No public contact listed.','連絡先は未掲載です。'))+
  '<footer>© 2026 HEO JINYOUNG <a href="./#home">↑ TOP</a></footer>'
  let slide=0
